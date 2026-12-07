@@ -1,6 +1,3 @@
-
-import java.util.*;
-
 class Solution {
 
     class Pair {
@@ -15,21 +12,19 @@ class Solution {
 
     public int numIslands(char[][] grid) {
 
+        int count = 0;
+
         int m = grid.length;
         int n = grid[0].length;
 
-        int count = 0;
-
         boolean[][] vis = new boolean[m][n];
 
-        for(int i = 0; i < m; i++) {
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
 
-            for(int j = 0; j < n; j++) {
-
-                if(grid[i][j] == '1' && vis[i][j] == false) {
+                if (!vis[i][j] && grid[i][j] == '1') {
 
                     bfs(i, j, grid, vis);
-
                     count++;
                 }
             }
@@ -38,8 +33,7 @@ class Solution {
         return count;
     }
 
-    public void bfs(int i, int j, char[][] grid,
-                    boolean[][] vis) {
+    public void bfs(int i, int j, char[][] grid, boolean[][] vis) {
 
         int m = grid.length;
         int n = grid[0].length;
@@ -49,7 +43,7 @@ class Solution {
         q.add(new Pair(i, j));
         vis[i][j] = true;
 
-        while(!q.isEmpty()) {
+        while (!q.isEmpty()) {
 
             Pair front = q.remove();
 
@@ -57,47 +51,39 @@ class Solution {
             int col = front.col;
 
             // TOP
-            if(row > 0) {
+            if (row - 1 >= 0 &&
+                !vis[row - 1][col] &&
+                grid[row - 1][col] == '1') {
 
-                if(vis[row-1][col] == false &&
-                   grid[row-1][col] == '1') {
-
-                    q.add(new Pair(row-1, col));
-                    vis[row-1][col] = true;
-                }
+                q.add(new Pair(row - 1, col));
+                vis[row - 1][col] = true;
             }
 
             // BOTTOM
-            if(row+1 < m) {
+            if (row + 1 < m &&
+                !vis[row + 1][col] &&
+                grid[row + 1][col] == '1') {
 
-                if(vis[row+1][col] == false &&
-                   grid[row+1][col] == '1') {
-
-                    q.add(new Pair(row+1, col));
-                    vis[row+1][col] = true;
-                }
+                q.add(new Pair(row + 1, col));
+                vis[row + 1][col] = true;
             }
 
             // LEFT
-            if(col > 0) {
+            if (col - 1 >= 0 &&
+                !vis[row][col - 1] &&
+                grid[row][col - 1] == '1') {
 
-                if(vis[row][col-1] == false &&
-                   grid[row][col-1] == '1') {
-
-                    q.add(new Pair(row, col-1));
-                    vis[row][col-1] = true;
-                }
+                q.add(new Pair(row, col - 1));
+                vis[row][col - 1] = true;
             }
 
             // RIGHT
-            if(col+1 < n) {
+            if (col + 1 < n &&
+                !vis[row][col + 1] &&
+                grid[row][col + 1] == '1') {
 
-                if(vis[row][col+1] == false &&
-                   grid[row][col+1] == '1') {
-
-                    q.add(new Pair(row, col+1));
-                    vis[row][col+1] = true;
-                }
+                q.add(new Pair(row, col + 1));
+                vis[row][col + 1] = true;
             }
         }
     }
